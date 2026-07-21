@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refugio - Cafetería de Especialidad en Lima</title>
+    
+    <!-- Google Fonts para tipografías elegantes y tranquilas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para íconos interactivos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS para el diseño responsivo de alto impacto -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        grano: '#3E271F',          /* Café Intenso */
+                        verde: '#8CA18F',          /* Verde Sabiduría - Naturaleza y Calma */
+                        cielo: '#A0A9B0',          /* Azul Grisáceo - Aire y Descanso */
+                        crema: '#F0E8DC',          /* Crema de Leche - Calidez */
+                        calmante: '#FBF9F6',       /* Fondo Principal Relajante */
+                        oscuro: '#2C1D18'          /* Texto de Alta Legibilidad */
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para mejorar transiciones y detalles visuales */
+        .glass-header {
+            background-color: rgba(251, 249, 246, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(251, 249, 246, 0.8), rgba(240, 232, 220, 0.85)), 
+                        url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+        /* Custom scrollbar para mantener la estética minimalista */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FBF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8CA18F;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-calmante text-oscuro overflow-x-hidden">
+
+    <header class="fixed top-0 left-0 w-full z-40 glass-header border-b border-crema/40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logotipo Diseñado -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-verde/10 flex items-center justify-center border border-verde/20 transition-transform group-hover:rotate-12 duration-300">
+                    <svg class="w-6 h-6 text-verde" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </div>
+                <span class="font-serif text-2xl font-bold tracking-wider text-grano">REFUGIO<span class="text-verde">.</span></span>
+            </a>
+
+            <!-- Navegación de Escritorio -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="text-sm font-medium tracking-wide hover:text-verde transition-colors">Inicio</a>
+                <a href="#nosotros" class="text-sm font-medium tracking-wide hover:text-verde transition-colors">Nosotros</a>
+                <a href="#carta" class="text-sm font-medium tracking-wide hover:text-verde transition-colors">La Carta</a>
+                <a href="#cultura" class="text-sm font-medium tracking-wide hover:text-verde transition-colors">Cultura Cafetera</a>
+                <a href="#galeria" class="text-sm font-medium tracking-wide hover:text-verde transition-colors">Galería</a>
+                <a href="#ubicacion" class="text-sm font-medium tracking-wide hover:text-verde transition-colors">Ubicación</a>
+            </nav>
+
+            <!-- CTA Menú Celular -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-grano focus:outline-none" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-calmante border-b border-crema px-6 py-4 flex flex-col gap-4 animate-fadeIn">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="text-base font-medium py-2 border-b border-crema/30 hover:text-verde">Inicio</a>
+            <a href="#nosotros" onclick="toggleMobileMenu()" class="text-base font-medium py-2 border-b border-crema/30 hover:text-verde">Nosotros</a>
+            <a href="#carta" onclick="toggleMobileMenu()" class="text-base font-medium py-2 border-b border-crema/30 hover:text-verde">La Carta</a>
+            <a href="#cultura" onclick="toggleMobileMenu()" class="text-base font-medium py-2 border-b border-crema/30 hover:text-verde">Cultura Cafetera</a>
+            <a href="#galeria" onclick="toggleMobileMenu()" class="text-base font-medium py-2 border-b border-crema/30 hover:text-verde">Galería</a>
+            <a href="#ubicacion" onclick="toggleMobileMenu()" class="text-base font-medium py-2 hover:text-verde">Ubicación</a>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero-gradient h-screen flex items-center justify-center px-6 relative">
+        <div class="max-w-4xl text-center z-10 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-verde/10 border border-verde/20 rounded-full text-verde text-xs font-semibold uppercase tracking-widest mx-auto">
+                <span class="w-2 h-2 rounded-full bg-verde animate-ping"></span> Un espacio de calma en Lima
+            </div>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-grano leading-tight">
+                Baja la velocidad.<br>Estás en tu <span class="text-verde italic">Refugio</span>.
+            </h1>
+            <p class="text-lg md:text-xl text-oscuro/85 font-light max-w-2xl mx-auto leading-relaxed">
+                Ubicados estratégicamente frente al paradero para ser tu pausa obligatoria. Deja atrás el estrés del tráfico, los estudios o el trabajo con una taza de café perfecto.
+            </p>
+            <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#carta" class="bg-verde hover:bg-grano text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-verde/20 hover:shadow-grano/20 transition-all duration-300 transform hover:-translate-y-1">
+                    Explorar la Carta
+                </a>
+                <a href="#ubicacion" class="bg-transparent border border-grano/30 hover:bg-crema/40 text-grano font-medium px-8 py-4 rounded-full transition-all duration-300">
+                    ¿Cómo llegar hoy?
+                </a>
+            </div>
+        </div>
+        
+        <!-- Flecha de desplazamiento hacia abajo -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-verde animate-bounce">
+            <a href="#nosotros" aria-label="Ir a nosotros">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="nosotros" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <span class="text-verde font-semibold tracking-wider uppercase text-sm block">Nuestra Razón de Ser</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-grano">El oasis perfecto en medio del viaje de retorno</h2>
+                <p class="text-base text-oscuro/80 leading-relaxed">
+                    Sabemos que la rutina diaria en Lima puede llegar a ser abrumadora. Las horas de estudio, las entregas, los pendientes de la oficina y el bullicio de la avenida. Por eso, decidimos crear <span class="font-bold text-grano">Refugio</span> justo enfrente de tu paradero diario.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                    <div class="p-6 bg-crema/25 border border-crema/60 rounded-3xl space-y-2">
+                        <div class="w-10 h-10 rounded-full bg-verde/10 flex items-center justify-center text-verde mb-3">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-lg text-grano">Trazabilidad Total</h4>
+                        <p class="text-sm text-oscuro/70">Granos finamente seleccionados de productores locales en Villa Rica y Jaén. Respeto al caficultor.</p>
+                    </div>
+                    <div class="p-6 bg-crema/25 border border-crema/60 rounded-3xl space-y-2">
+                        <div class="w-10 h-10 rounded-full bg-verde/10 flex items-center justify-center text-verde mb-3">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-lg text-grano">Sanación Acústica</h4>
+                        <p class="text-sm text-oscuro/70">Diseño acústico y listas de reproducción Lo-Fi para inducir un estado de relajación inmediata.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-5 relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 bg-crema rounded-3xl -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Interior cálido y pacífico de Refugio" class="rounded-3xl w-full shadow-2xl object-cover h-[450px]">
+                <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-3xl shadow-xl flex items-center gap-4 max-w-xs border border-crema/50">
+                    <div class="text-4xl text-verde"><i class="fa-solid fa-heart"></i></div>
+                    <div>
+                        <p class="text-xs text-oscuro/50 font-medium uppercase">Diseñado para</p>
+                        <p class="font-serif font-bold text-base text-grano">Desconectar antes de conectar de nuevo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="carta" class="py-24 bg-crema/20 border-y border-crema/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-verde font-semibold tracking-wider uppercase text-sm block">Menú Curado</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-grano">Carta Especial de la Tarde</h2>
+                <p class="text-sm md:text-base text-oscuro/75">Selecciona tus favoritos para armar tu "Bandeja de Relajación" virtual y recógela rápido antes de abordar tu autobús.</p>
+                
+                <!-- Filtros del Menú -->
+                <div class="flex flex-wrap justify-center gap-3 pt-6">
+                    <button onclick="filterMenu('todos')" id="btn-todos" class="menu-filter-btn px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-verde text-white shadow-md shadow-verde/15">Todos</button>
+                    <button onclick="filterMenu('calientes')" id="btn-calientes" class="menu-filter-btn px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-grano hover:bg-crema/50">Bebidas Calientes</button>
+                    <button onclick="filterMenu('frias')" id="btn-frias" class="menu-filter-btn px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-grano hover:bg-crema/50">Bebidas Frías</button>
+                    <button onclick="filterMenu('pasteleria')" id="btn-pasteleria" class="menu-filter-btn px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 bg-white text-grano hover:bg-crema/50">Pastelería Artesanal</button>
+                </div>
+            </div>
+
+            <!-- Grilla de Productos de la Carta -->
+            <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Producto 1 (Calientes) -->
+                <div class="menu-item-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-crema/50 flex flex-col justify-between" data-category="calientes">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Café Latte" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-verde/90 backdrop-blur text-white text-xs px-3 py-1 rounded-full font-medium">Favorito</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-serif text-xl font-bold text-grano">Espresso Latte</h3>
+                                <span class="text-lg font-bold text-verde whitespace-nowrap">S/. 10.50</span>
+                            </div>
+                            <p class="text-sm text-oscuro/70 leading-relaxed">Doble carga de espresso de especialidad armonizado con leche sedosa texturizada al punto exacto para dar paz.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="addToTray('Espresso Latte', 10.50)" class="w-full bg-calmante hover:bg-verde hover:text-white border border-crema text-grano text-sm font-semibold py-3 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Agregar a mi Bandeja
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 (Calientes) -->
+                <div class="menu-item-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-crema/50 flex flex-col justify-between" data-category="calientes">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="V60 de Origen" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-grano/90 backdrop-blur text-white text-xs px-3 py-1 rounded-full font-medium">Filtrado</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-serif text-xl font-bold text-grano">Filtrado V60 (Cusco)</h3>
+                                <span class="text-lg font-bold text-verde whitespace-nowrap">S/. 12.00</span>
+                            </div>
+                            <p class="text-sm text-oscuro/70 leading-relaxed">Extracción lenta por goteo que resalta notas a mandarina, jazmín y miel silvestre. Una meditación líquida.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="addToTray('Filtrado V60 (Cusco)', 12.00)" class="w-full bg-calmante hover:bg-verde hover:text-white border border-crema text-grano text-sm font-semibold py-3 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Agregar a mi Bandeja
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 (Frías) -->
+                <div class="menu-item-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-crema/50 flex flex-col justify-between" data-category="frias">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" alt="Iced Lavender Latte" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-cielo/90 backdrop-blur text-grano text-xs px-3 py-1 rounded-full font-semibold">Refrescante</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-serif text-xl font-bold text-grano">Iced Lavender Espresso</h3>
+                                <span class="text-lg font-bold text-verde whitespace-nowrap">S/. 13.00</span>
+                            </div>
+                            <p class="text-sm text-oscuro/70 leading-relaxed">Café de especialidad frío endulzado suavemente con jarabe orgánico de lavanda cultivada localmente.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="addToTray('Iced Lavender', 13.00)" class="w-full bg-calmante hover:bg-verde hover:text-white border border-crema text-grano text-sm font-semibold py-3 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Agregar a mi Bandeja
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 4 (Pastelería) -->
+                <div class="menu-item-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-crema/50 flex flex-col justify-between" data-category="pasteleria">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Croissant" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-4 right-4 bg-verde/90 backdrop-blur text-white text-xs px-3 py-1 rounded-full font-medium">Recién Horneado</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-serif text-xl font-bold text-grano">Croissant de Mantequilla</h3>
+                                <span class="text-lg font-bold text-verde whitespace-nowrap">S/. 8.00</span>
+                            </div>
+                            <p class="text-sm text-oscuro/70 leading-relaxed">Masa de hojaldre francés elaborado con mantequilla premium al 100%. Crujiente e irresistible.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="addToTray('Croissant Mantequilla', 8.00)" class="w-full bg-calmante hover:bg-verde hover:text-white border border-crema text-grano text-sm font-semibold py-3 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Agregar a mi Bandeja
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 5 (Pastelería) -->
+                <div class="menu-item-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-crema/50 flex flex-col justify-between" data-category="pasteleria">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Focaccia de romero" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-serif text-xl font-bold text-grano">Focaccia Artesanal</h3>
+                                <span class="text-lg font-bold text-verde whitespace-nowrap">S/. 9.50</span>
+                            </div>
+                            <p class="text-sm text-oscuro/70 leading-relaxed">Pan plano artesanal de masa madre con aceite de oliva extra virgen, romero fresco del huerto y cristales de sal marina.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="addToTray('Focaccia Artesanal', 9.50)" class="w-full bg-calmante hover:bg-verde hover:text-white border border-crema text-grano text-sm font-semibold py-3 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Agregar a mi Bandeja
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Producto 6 (Frías) -->
+                <div class="menu-item-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-crema/50 flex flex-col justify-between" data-category="frias">
+                    <div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Cold Brew tónica" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <div class="flex justify-between items-start gap-4">
+                                <h3 class="font-serif text-xl font-bold text-grano">Espresso Tonic</h3>
+                                <span class="text-lg font-bold text-verde whitespace-nowrap">S/. 12.50</span>
+                            </div>
+                            <p class="text-sm text-oscuro/70 leading-relaxed">Espresso intenso vertido delicadamente sobre agua tónica helada premium y una rodaja de limón Tahití.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="addToTray('Espresso Tonic', 12.50)" class="w-full bg-calmante hover:bg-verde hover:text-white border border-crema text-grano text-sm font-semibold py-3 px-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Agregar a mi Bandeja
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cultura" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+            <span class="text-verde font-semibold tracking-wider uppercase text-sm block">Educación & Pausa</span>
+            <h2 class="font-serif text-4xl md:text-5xl font-bold text-grano">Cultura Cafetera</h2>
+            <p class="text-sm md:text-base text-oscuro/75">Queremos enseñarte a disfrutar del café como se disfruta del tiempo libre: de manera pausada e intencional.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Artículo 1 -->
+            <article class="bg-white rounded-3xl p-8 border border-crema/60 shadow-sm flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex gap-3 text-xs text-oscuro/50 font-medium">
+                        <span><i class="fa-solid fa-calendar-days mr-1"></i> Julio, 2026</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-clock mr-1"></i> 4 min de lectura</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-grano">¿Cómo el café de especialidad ayuda a reducir el estrés?</h3>
+                    <p class="text-sm text-oscuro/75 leading-relaxed">
+                        Contrario a la creencia popular de que la cafeína solo acelera, el ritual del café de especialidad está fuertemente vinculado al "Mindfulness". El proceso lento del goteo, la apreciación de los aromas florales y detener la marcha a observar la bebida son actividades sumamente meditativas.
+                    </p>
+                </div>
+                <div>
+                    <button onclick="openBlogModal('estres')" class="text-verde hover:text-grano font-semibold text-sm inline-flex items-center gap-2 transition-colors">
+                        Leer artículo completo <i class="fa-solid fa-arrow-right-long"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Artículo 2 -->
+            <article class="bg-white rounded-3xl p-8 border border-crema/60 shadow-sm flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex gap-3 text-xs text-oscuro/50 font-medium">
+                        <span><i class="fa-solid fa-calendar-days mr-1"></i> Julio, 2026</span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-clock mr-1"></i> 6 min de lectura</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-grano">De la finca a tu paradero: El largo camino de un grano excepcional</h3>
+                    <p class="text-sm text-oscuro/75 leading-relaxed">
+                        Entender qué estás bebiendo eleva tu experiencia. Cada grano que molemos en Refugio pasa por una exigente cadena de producción: recolección a mano de cerezas maduras, fermentaciones limpias, tueste perfilado para realzar la dulzura natural de los suelos peruanos de altura.
+                    </p>
+                </div>
+                <div>
+                    <button onclick="openBlogModal('finca')" class="text-verde hover:text-grano font-semibold text-sm inline-flex items-center gap-2 transition-colors">
+                        Leer artículo completo <i class="fa-solid fa-arrow-right-long"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="galeria" class="py-24 bg-crema/10 border-t border-crema/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-verde font-semibold tracking-wider uppercase text-sm block">Galería de Momentos</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-grano">Rincones de Paz</h2>
+                <p class="text-sm md:text-base text-oscuro/75">Haz clic sobre las fotos para descubrir la luz de las tardes en Refugio.</p>
+            </div>
+
+            <!-- Grilla Masonry Lightbox -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="space-y-4">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=500&q=80" alt="Cliente leyendo" class="w-full object-cover rounded-3xl h-80 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" alt="Detalle taza de café" class="w-full object-cover rounded-3xl h-48 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                </div>
+                <div class="space-y-4">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=500&q=80" alt="Preparación de café en grano" class="w-full object-cover rounded-3xl h-48 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" alt="Ambiente minimalista" class="w-full object-cover rounded-3xl h-80 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                </div>
+                <div class="space-y-4">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=500&q=80" alt="Arte latte en mesa" class="w-full object-cover rounded-3xl h-80 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=500&q=80" alt="Barista vertiendo agua" class="w-full object-cover rounded-3xl h-48 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                </div>
+                <div class="space-y-4">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?auto=format&fit=crop&w=500&q=80" alt="Postre y taza" class="w-full object-cover rounded-3xl h-48 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                    <img onclick="openLightbox(this.src)" src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=500&q=80" alt="Mesa de madera" class="w-full object-cover rounded-3xl h-80 hover:opacity-90 cursor-pointer transition-transform hover:scale-[1.01] duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <div class="lg:col-span-5 space-y-8">
+                <div class="space-y-3">
+                    <span class="text-verde font-semibold tracking-wider uppercase text-sm block">Fácil de Encontrar</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-grano">Encuentra tu Refugio hoy</h2>
+                    <p class="text-base text-oscuro/80 leading-relaxed">
+                        Estamos ubicados estratégicamente justo frente al paradero principal de la avenida para que puedas detener tu trayecto por un momento o pedir para llevar.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-verde/15 flex items-center justify-center text-verde text-lg shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-lg text-grano">Nuestra Ubicación</h4>
+                            <p class="text-sm text-oscuro/70">Av. Aviación 3450 (Frente al paradero del Tren Eléctrico), San Borja, Lima, Perú.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-verde/15 flex items-center justify-center text-verde text-lg shrink-0">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-lg text-grano">Horarios para Descomprimir</h4>
+                            <p class="text-sm text-oscuro/70">Lunes a Sábado: 4:00 PM - 10:30 PM <br><span class="text-xs text-verde font-semibold">Abierto justo cuando sales de trabajar o estudiar.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapa Interactivo de Google Maps -->
+            <div class="lg:col-span-7 h-[450px] w-full rounded-3xl overflow-hidden shadow-2xl border border-crema/60 relative">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.3789069695655!2d-77.00122119999999!3d-12.110196299999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c7df7c8f411b%3A0xe6bf448f1f50aa45!2sAv.%20Aviaci%C3%B3n%203450%2C%20San%20Borja%2015036!5e0!3m2!1ses!2spe!4v1710500000000!5m2!1ses!2spe" 
+                    class="w-full h-full border-0 absolute top-0 left-0" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <div class="py-16 bg-white border-t border-crema/50">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-8">
+            <a href="https://instagram.com" target="_blank" class="font-serif text-lg md:text-xl font-bold text-grano hover:text-verde transition-colors inline-flex items-center gap-2">
+                <i class="fa-brands fa-instagram text-2xl text-verde"></i> Síguenos en @refugio.cafe.lima
+            </a>
+            <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=300&q=80" alt="Instagram 1" class="w-full aspect-square object-cover rounded-2xl hover:opacity-90 duration-300">
+                <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=300&q=80" alt="Instagram 2" class="w-full aspect-square object-cover rounded-2xl hover:opacity-90 duration-300">
+                <img src="https://images.unsplash.com/photo-1517256064527-09c53b2d0c6b?auto=format&fit=crop&w=300&q=80" alt="Instagram 3" class="w-full aspect-square object-cover rounded-2xl hover:opacity-90 duration-300">
+                <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=300&q=80" alt="Instagram 4" class="w-full aspect-square object-cover rounded-2xl hover:opacity-90 duration-300">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=300&q=80" alt="Instagram 5" class="w-full aspect-square object-cover rounded-2xl hover:opacity-90 duration-300">
+                <img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?auto=format&fit=crop&w=300&q=80" alt="Instagram 6" class="w-full aspect-square object-cover rounded-2xl hover:opacity-90 duration-300">
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-grano text-crema/80 py-12 border-t border-grano/90">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div class="space-y-2">
+                <span class="font-serif text-xl font-bold tracking-wider text-white">REFUGIO<span class="text-verde">.</span></span>
+                <p class="text-xs text-crema/60">Tómate un respiro antes de seguir el camino.</p>
+            </div>
+            
+            <div class="flex gap-6 text-lg">
+                <a href="#" class="hover:text-verde transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-verde transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-verde transition-colors" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+
+            <p class="text-xs text-crema/50">&copy; 2026 REFUGIO. Hecho con amor en Lima, Perú.</p>
+        </div>
+    </footer>
+
+    <!-- Widget Bandeja Flotante (Bottom Left) -->
+    <div id="tray-widget" class="fixed bottom-6 left-6 z-50 hidden">
+        <button onclick="toggleTrayPanel()" class="bg-grano hover:bg-verde text-white p-4 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 border border-crema/20">
+            <div class="relative">
+                <i class="fa-solid fa-basket-shopping text-xl"></i>
+                <span id="tray-count" class="absolute -top-2 -right-3 bg-verde text-white font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center border-2 border-grano">0</span>
+            </div>
+            <span class="text-sm font-semibold hidden md:inline">Ver mi Bandeja</span>
+        </button>
+    </div>
+
+    <!-- Panel Lateral de Bandeja (Sidebar) -->
+    <div id="tray-panel" class="fixed inset-y-0 right-0 w-full sm:w-96 bg-white z-50 shadow-2xl border-l border-crema/40 flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+        <div class="p-6 border-b border-crema flex justify-between items-center bg-calmante">
+            <h3 class="font-serif text-xl font-bold text-grano flex items-center gap-2">
+                <i class="fa-solid fa-couch text-verde"></i> Tu Bandeja de Paz
+            </h3>
+            <button onclick="toggleTrayPanel()" class="text-grano hover:text-verde focus:outline-none" aria-label="Cerrar bandeja">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+        </div>
+
+        <div id="tray-items-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Los items agregados dinámicamente aparecerán aquí -->
+            <div id="tray-empty-state" class="text-center py-12 space-y-3">
+                <div class="text-4xl text-cielo/55"><i class="fa-solid fa-mug-hot"></i></div>
+                <p class="text-sm text-oscuro/60 font-medium">Aún no has agregado nada a tu bandeja de relajación.</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-crema bg-calmante space-y-4">
+            <div class="flex justify-between items-center text-grano">
+                <span class="font-bold">Total Estimado</span>
+                <span id="tray-total-price" class="text-xl font-black">S/. 0.00</span>
+            </div>
+            <p class="text-xs text-oscuro/60 italic text-center">Tu pedido se procesará por WhatsApp para tenerlo listo a tu paso por el paradero.</p>
+            <button onclick="sendOrder()" class="w-full bg-verde hover:bg-grano text-white font-bold py-4 rounded-2xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Pedir para Recoger
+            </button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/51999999999?text=Hola%20Refugio!%20Quiero%20hacer%20una%20consulta%20sobre%20su%20cafeter%C3%ADa." target="_blank" class="fixed bottom-6 right-6 z-40 bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-105 transition-all duration-300" aria-label="WhatsApp directo">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal del Blog -->
+    <div id="blog-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-6 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-8 relative max-h-[85vh] overflow-y-auto border border-crema/40">
+            <button onclick="closeBlogModal()" class="absolute top-4 right-4 text-grano hover:text-verde">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+            <div id="blog-modal-content" class="space-y-4">
+                <!-- Se llena dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox (Visualizador de Imágenes) -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <button class="absolute top-6 right-6 text-white text-3xl hover:text-verde focus:outline-none" aria-label="Cerrar imagen">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Ampliación" class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl">
+    </div>
+
+    <script>
+        // --- MENÚ RESPONSIVE ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- FILTRADO DEL MENÚ ---
+        function filterMenu(category) {
+            // Actualizar botones de filtro
+            const buttons = document.querySelectorAll('.menu-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-verde', 'text-white', 'shadow-md', 'shadow-verde/15');
+                btn.classList.add('bg-white', 'text-grano', 'hover:bg-crema/50');
+            });
+
+            const activeBtn = document.getElementById(`btn-${category}`);
+            activeBtn.classList.remove('bg-white', 'text-grano', 'hover:bg-crema/50');
+            activeBtn.classList.add('bg-verde', 'text-white', 'shadow-md', 'shadow-verde/15');
+
+            // Filtrar cards de productos
+            const cards = document.querySelectorAll('.menu-item-card');
+            cards.forEach(card => {
+                if (category === 'todos' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // --- BANDEJA DE RELAJACIÓN INTERACTIVA (CARRITO) ---
+        let tray = [];
+
+        function updateTrayUI() {
+            const list = document.getElementById('tray-items-list');
+            const count = document.getElementById('tray-count');
+            const totalText = document.getElementById('tray-total-price');
+            const emptyState = document.getElementById('tray-empty-state');
+            const widget = document.getElementById('tray-widget');
+
+            // Mostrar u ocultar el widget del carrito basado en si hay elementos
+            if (tray.length > 0) {
+                widget.classList.remove('hidden');
+            } else {
+                widget.classList.add('hidden');
+                document.getElementById('tray-panel').classList.add('translate-x-full'); // Ocultar si está abierto pero se vacía
+            }
+
+            // Actualizar el contador
+            const totalQty = tray.reduce((sum, item) => sum + item.quantity, 0);
+            count.innerText = totalQty;
+
+            // Limpiar la lista de UI (excepto el empty state)
+            list.querySelectorAll('.tray-item-row').forEach(row => row.remove());
+
+            if (tray.length === 0) {
+                emptyState.classList.remove('hidden');
+                totalText.innerText = 'S/. 0.00';
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            let grandTotal = 0;
+
+            tray.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                grandTotal += itemTotal;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'tray-item-row flex justify-between items-center bg-calmante p-4 rounded-2xl border border-crema/50 animate-fadeIn';
+                itemRow.innerHTML = `
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-sm text-grano">${item.name}</h4>
+                        <p class="text-xs text-oscuro/60">S/. ${item.price.toFixed(2)} c/u</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="adjustQuantity(${index}, -1)" class="w-7 h-7 bg-white hover:bg-crema text-grano rounded-lg flex items-center justify-center border border-crema text-xs transition-colors">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="font-bold text-sm text-grano">${item.quantity}</span>
+                        <button onclick="adjustQuantity(${index}, 1)" class="w-7 h-7 bg-white hover:bg-crema text-grano rounded-lg flex items-center justify-center border border-crema text-xs transition-colors">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button onclick="removeFromTray(${index})" class="text-red-400 hover:text-red-500 text-xs ml-2" aria-label="Eliminar item">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                list.appendChild(itemRow);
+            });
+
+            totalText.innerText = `S/. ${grandTotal.toFixed(2)}`;
+        }
+
+        function addToTray(name, price) {
+            const existingItem = tray.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                tray.push({ name, price, quantity: 1 });
+            }
+            updateTrayUI();
+            
+            // Abrir el panel automáticamente para dar feedback de éxito
+            document.getElementById('tray-panel').classList.remove('translate-x-full');
+        }
+
+        function adjustQuantity(index, amount) {
+            tray[index].quantity += amount;
+            if (tray[index].quantity <= 0) {
+                tray.splice(index, 1);
+            }
+            updateTrayUI();
+        }
+
+        function removeFromTray(index) {
+            tray.splice(index, 1);
+            updateTrayUI();
+        }
+
+        function toggleTrayPanel() {
+            const panel = document.getElementById('tray-panel');
+            panel.classList.toggle('translate-x-full');
+        }
+
+        // --- ENVIAR PEDIDO POR WHATSAPP ---
+        function sendOrder() {
+            if (tray.length === 0) return;
+
+            let text = "¡Hola Refugio! ☕✨\n\nEstoy de camino por la avenida y me gustaría tener lista mi bandeja de relajación para recoger en el paradero:\n\n";
+            let total = 0;
+
+            tray.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                text += `• ${item.quantity}x ${item.name} (S/. ${subtotal.toFixed(2)})\n`;
+            });
+
+            text += `\n*Total Estimado: S/. ${total.toFixed(2)}*\n\n¿Podrían confirmarme si lo pueden tener listo en unos 10 minutos? ¡Muchos éxitos!`;
+
+            // Enlace de WhatsApp API (Reemplaza por el número real del negocio)
+            const phone = "51999999999";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- MODAL DE BLOG (LEER MÁS) ---
+        const blogContent = {
+            estres: {
+                title: "¿Cómo el café de especialidad ayuda a reducir el estrés?",
+                date: "Julio, 2026 • 4 min de lectura",
+                body: `
+                    <p class="text-sm md:text-base text-oscuro/85 leading-relaxed">En una ciudad tan rápida como Lima, detenerse se ha vuelto una necesidad de salud mental. El ritmo frenético nos empuja constantemente, pero el café de especialidad nos propone un freno de mano consciente.</p>
+                    <p class="text-sm md:text-base text-oscuro/85 leading-relaxed"><strong>El ritual del goteo:</strong> Cuando pides un método de filtrado como el V60, te invitamos a ver el proceso. El agua caliente vertida con paciencia en círculos, el vapor aromático elevándose, y la espera de 3 minutos. Este proceso estimula los receptores de relajación cerebral gracias a la atención plena o mindfulness.</p>
+                    <p class="text-sm md:text-base text-oscuro/85 leading-relaxed">Además, los cafés de especialidad contienen antioxidantes de alta calidad que combaten el estrés celular. No busques acelerarte, ven a Refugio a disfrutar de tu propia compañía.</p>
+                `
+            },
+            finca: {
+                title: "De la finca a tu paradero: El largo camino de un grano excepcional",
+                date: "Julio, 2026 • 6 min de lectura",
+                body: `
+                    <p class="text-sm md:text-base text-oscuro/85 leading-relaxed">El café común comercial viaja mezclado, sin rostro ni historia. Sin embargo, el café que bebes en nuestro local tiene nombres, apellidos y altitudes definidas de origen.</p>
+                    <p class="text-sm md:text-base text-oscuro/85 leading-relaxed">Trabajamos estrechamente con familias productoras de Jaén, Cajamarca y Cusco. Ellos seleccionan a mano únicamente las cerezas en su madurez óptima, garantizando que el sabor final no tenga impurezas agrias ni amargor excesivo. Después del tostado meticuloso en Lima para no quemar el grano, la bebida expresa de manera natural su dulzura y acidez vibrante sin necesidad de azúcar.</p>
+                    <p class="text-sm md:text-base text-oscuro/85 leading-relaxed">Esa calidad insuperable es lo que preparamos frente a tu paradero. Un viaje de miles de metros sobre el nivel del mar que termina en tu taza para aliviar tu tarde.</p>
+                `
+            }
+        };
+
+        function openBlogModal(id) {
+            const article = blogContent[id];
+            const contentDiv = document.getElementById('blog-modal-content');
+            
+            contentDiv.innerHTML = `
+                <div class="text-xs text-oscuro/50 font-medium">${article.date}</div>
+                <h3 class="font-serif text-3xl font-bold text-grano">${article.title}</h3>
+                <div class="h-[1px] bg-crema w-full my-4"></div>
+                <div class="space-y-4 text-oscuro/80 text-justify">
+                    ${article.body}
+                </div>
+            `;
+            
+            document.getElementById('blog-modal').classList.remove('hidden');
+            document.getElementById('blog-modal').classList.add('flex');
+            document.body.classList.add('overflow-y-hidden');
+        }
+
+        function closeBlogModal() {
+            document.getElementById('blog-modal').classList.add('hidden');
+            document.getElementById('blog-modal').classList.remove('flex');
+            document.body.classList.remove('overflow-y-hidden');
+        }
+
+        // --- GALERÍA LIGHTBOX (VISUALIZADOR) ---
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.classList.add('overflow-y-hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.getElementById('lightbox').classList.remove('flex');
+            document.body.classList.remove('overflow-y-hidden');
+        }
+    </script>
+</body>
+</html>
